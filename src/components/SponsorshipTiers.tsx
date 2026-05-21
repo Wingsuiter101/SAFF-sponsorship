@@ -1,15 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import { assetPath, appPath, FULL_PROPOSAL_URL } from "@/lib/basePath";
+import { ArrowRight } from "lucide-react";
+import { Section } from "./ui/Section";
+import { assetPath, appPath } from "@/lib/basePath";
 
-const tiers = [
+type Tier = {
+  id: string;
+  name: string;
+  price: string;
+  priceUnit: string;
+  priceNote?: string;
+  label: string;
+  naming: string;
+  benefits: string[];
+  bgImage?: string;
+  fullProposal?: boolean;
+};
+
+const tiers: Tier[] = [
   {
+    id: "01",
+    label: "Flagship",
     name: "Title Sponsor",
-    price: "40 Lakhs",
+    price: "40",
+    priceUnit: "Lakhs",
     naming: "Your brand presents SAFF Women's Championship",
     benefits: [
       "Permanent top-left logo on broadcast",
@@ -18,121 +34,149 @@ const tiers = [
       "In-app ads — 3 placements",
       "Co-branded social posts",
     ],
-    featured: true,
+    bgImage: "/1.png",
     fullProposal: true,
   },
   {
+    id: "02",
+    label: "Tier II",
     name: "Powered By",
-    price: "20 Lakhs",
+    price: "20",
+    priceUnit: "Lakhs",
     naming: "SAFF Women's Championship — Powered by your brand",
     benefits: ["20% commercial inventory", "Co-branded social posts"],
-    featured: false,
-    fullProposal: false,
+    bgImage: "/2.jpeg",
   },
   {
+    id: "03",
+    label: "Tier III",
     name: "Co-Powered By",
-    price: "15 Lakhs",
+    price: "15",
+    priceUnit: "Lakhs",
     naming: "SAFF Women's Championship — Co-Powered by your brand",
     benefits: ["15% commercial inventory", "Co-branded social posts"],
-    featured: false,
-    fullProposal: false,
+    bgImage: "/3.jpg",
   },
   {
-    name: "Co-Sponsor × 2",
-    price: "5 Lakhs each",
+    id: "04",
+    label: "Tier IV",
+    name: "Co-Sponsor",
+    price: "5",
+    priceUnit: "Lakhs",
+    priceNote: "× 2 slots",
     naming: "SAFF Women's Championship — Co-sponsored by your brand",
     benefits: ["7.5% commercial inventory each", "Co-branded social posts"],
-    featured: false,
-    fullProposal: false,
+    bgImage: "/2.jpeg",
   },
 ];
 
+function TierCard({ tier, index }: { tier: Tier; index: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 48 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-8%" }}
+      transition={{ duration: 0.85, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
+      className="relative"
+    >
+      <div className="absolute -left-2 md:-left-6 -top-6 md:-top-10 text-[88px] md:text-[120px] font-bold text-white/[0.04] select-none pointer-events-none tracking-tighter">
+        {tier.id}
+      </div>
+
+      <div className="rounded-3xl p-[1px] bg-gradient-dgo">
+        <div className="rounded-3xl bg-zinc-950 relative overflow-hidden">
+          {tier.bgImage && (
+            <div className="absolute inset-0 opacity-20 pointer-events-none">
+              <Image src={assetPath(tier.bgImage)} alt="" fill className="object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black via-black/95 to-black/80" />
+            </div>
+          )}
+
+          <div className="relative z-10 p-8 md:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-16 items-start">
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-dgo mb-3 font-medium">{tier.label}</p>
+              <h4 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight mb-3">{tier.name}</h4>
+              <p className="text-white/55 text-base md:text-lg font-light italic max-w-xl mb-8">&ldquo;{tier.naming}&rdquo;</p>
+
+              <ul className="space-y-3 border-l-2 border-dgo/40 pl-6">
+                {tier.benefits.map((b) => (
+                  <li key={b} className="text-white/75 text-base md:text-lg font-light">
+                    {b}
+                  </li>
+                ))}
+              </ul>
+
+              {tier.fullProposal && (
+                <a
+                  href={appPath("/full")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-3 mt-10 text-white font-medium"
+                >
+                  <span className="px-6 py-3 rounded-full bg-gradient-dgo text-sm uppercase tracking-wider group-hover:opacity-90 transition-opacity">
+                    View full Title Sponsor proposal
+                  </span>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </a>
+              )}
+            </div>
+
+            <div className="lg:text-right shrink-0">
+              <p className="text-xs text-white/40 uppercase tracking-[0.25em] mb-2">Investment</p>
+              <p className="text-[80px] md:text-[100px] lg:text-[120px] font-black text-white leading-none tracking-tighter">
+                {tier.price}
+              </p>
+              <p className="text-3xl md:text-4xl font-black text-gradient-dgo uppercase tracking-tight -mt-2">
+                {tier.priceUnit}
+              </p>
+              {tier.priceNote && (
+                <p className="text-sm text-white/50 mt-2 uppercase tracking-widest">{tier.priceNote}</p>
+              )}
+              <p className="text-xs text-white/40 uppercase tracking-widest mt-3">NPR</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export function SponsorshipTiers() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-white/10 bg-zinc-950/80 backdrop-blur-sm sticky top-0 z-20">
-        <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Image src={assetPath("/dgo-logo-new.png")} alt="DGO" width={64} height={26} className="object-contain" />
-            <span className="text-white/30 text-xs hidden sm:inline">|</span>
-            <span className="text-xs uppercase tracking-widest text-white/50 hidden sm:inline">
-              SAFF Women&apos;s Championship 2026
-            </span>
-          </div>
-          <span className="text-[10px] uppercase tracking-[0.2em] text-white/40">Nepal digital broadcast</span>
+    <Section className="bg-black border-t border-white/5 py-28 md:py-36">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="text-center max-w-4xl mx-auto mb-20 md:mb-28"
+      >
+        <div className="flex items-center justify-center gap-4 mb-6">
+          <span className="text-dgo font-mono text-sm">01</span>
+          <h2 className="text-sm uppercase tracking-widest text-white/50">Partnership Options</h2>
         </div>
-      </header>
-
-      <main className="flex-1 max-w-5xl mx-auto w-full px-6 py-12 md:py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-10"
-        >
-          <p className="text-dgo font-mono text-sm mb-2">DGO</p>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-2">Sponsorship Tiers</h1>
-          <p className="text-white/50 text-sm md:text-base font-light">
-            SAFF Women&apos;s Championship 2026 · May 25 – June 5 · Nepal telecast
-          </p>
-        </motion.div>
-
-        <div className="space-y-4">
-          {tiers.map((tier, i) => (
-            <motion.article
-              key={tier.name}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className={
-                tier.featured
-                  ? "rounded-2xl p-[1px] bg-gradient-dgo"
-                  : "rounded-2xl border border-white/10 bg-zinc-950/80"
-              }
-            >
-              <div className={`rounded-2xl p-5 md:p-6 ${tier.featured ? "bg-zinc-950" : ""}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-                  <h2 className="text-lg md:text-xl font-bold text-white">{tier.name}</h2>
-                  <p className="text-gradient-dgo font-bold text-lg tabular-nums">NPR {tier.price}</p>
-                </div>
-                <p className="text-white/70 text-sm mb-4 font-light italic">&ldquo;{tier.naming}&rdquo;</p>
-                <ul className="space-y-1.5 mb-4">
-                  {tier.benefits.map((b) => (
-                    <li key={b} className="text-white/55 text-sm flex gap-2">
-                      <span className="text-dgo shrink-0">·</span>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                {tier.fullProposal && (
-                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                    <Link
-                      href={appPath("/full")}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-dgo text-white text-sm font-medium hover:opacity-90 transition-opacity"
-                    >
-                      Full Title Sponsor proposal
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <a
-                      href={FULL_PROPOSAL_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/15 text-white/70 text-sm hover:border-white/30 hover:text-white transition-colors"
-                    >
-                      Open link
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                )}
-              </div>
-            </motion.article>
-          ))}
-        </div>
-
-        <p className="mt-10 text-xs text-white/35 leading-relaxed max-w-2xl">
-          Recommended: 3–4 tiers. Category exclusivity may be added where commercially feasible.
+        <h3 className="text-5xl md:text-7xl font-bold tracking-tighter leading-[0.95] mb-6">
+          Sponsorship <span className="text-gradient-dgo">Tiers</span>
+        </h3>
+        <p className="text-white/60 text-lg md:text-xl font-light">
+          Nepal digital broadcast · May 25 – June 5, 2026
         </p>
-      </main>
-    </div>
+      </motion.div>
+
+      <div className="flex flex-col gap-16 md:gap-20 max-w-6xl mx-auto w-full">
+        {tiers.map((tier, i) => (
+          <TierCard key={tier.id} tier={tier} index={i} />
+        ))}
+      </div>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="text-xs text-white/30 uppercase tracking-[0.2em] text-center max-w-lg mx-auto mt-20 pt-8 border-t border-white/5"
+      >
+        Recommended: 3–4 tiers · Category exclusivity where commercially feasible
+      </motion.p>
+    </Section>
   );
 }

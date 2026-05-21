@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
-const repoName = "Saff-sponsor-title";
+const repoName = "SAFF-sponsorship";
 
 const githubBasePath = isGitHubPages ? `/${repoName}` : "";
 

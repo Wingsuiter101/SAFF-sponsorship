@@ -13,7 +13,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## GitHub Pages
 
-The site deploys to: **https://wingsuiter101.github.io/Saff-sponsor-title/**
+The site deploys to: **https://wingsuiter101.github.io/SAFF-sponsorship/**
 
 - **main** — source code
 - **gh-pages** — static export from `next build` (auto-deployed via GitHub Actions)
@@ -26,7 +26,7 @@ $env:GITHUB_PAGES="true"
 npm run build:gh-pages
 ```
 
-Output is in `out/`. Configuration uses `basePath: /Saff-sponsor-title` and `trailingSlash: true` for correct GitHub Pages routing.
+Output is in `out/`. Configuration uses `basePath: /SAFF-sponsorship` and `trailingSlash: true` for correct GitHub Pages routing.
 
 ## Stack
 
