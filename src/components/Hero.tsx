@@ -57,9 +57,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-xl md:text-2xl text-white/60 font-light mb-12 max-w-2xl flex flex-col sm:flex-row items-center justify-center gap-3"
         >
-          <span>Presented exclusively to</span>
-          <Image src={assetPath("/campa-cola-logo-hd.webp")} alt="Campa Cola" width={120} height={48} className="object-contain" />
-          <span>by</span>
+          <span>Presented by</span>
           <Image src={assetPath("/dgo-logo-new.png")} alt="DGO" width={80} height={32} className="object-contain" />
         </motion.div>
 

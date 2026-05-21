@@ -46,7 +46,7 @@ export function Tournament() {
               For Nepal specifically, this tournament carries exceptional emotional significance. Nepal has finished as runners-up on five separate occasions and reached the 2024 final on home soil.
             </p>
             <p>
-              Women's football is the fastest-growing segment of the sport globally. Audience demographics skew young, urban, and digitally active — precisely the consumer profile most valuable to a modern beverage brand like Campa Cola.
+              Women's football is the fastest-growing segment of the sport globally. Audience demographics skew young, urban, and digitally active — precisely the consumer profile most valuable to the Title Sponsor.
             </p>
           </div>
         </div>

@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { assetPath } from "@/lib/basePath";
-
 export function Investment() {
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-center overflow-hidden bg-black">
@@ -36,17 +35,6 @@ export function Investment() {
             <span className="text-dgo font-mono text-sm">05</span>
             <div className="h-px flex-1 max-w-[60px] bg-dgo opacity-60" />
             <h2 className="text-xs uppercase tracking-[0.3em] text-white/40">Partnership Overview</h2>
-          </motion.div>
-
-          {/* Campa logo */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mb-10"
-          >
-            <Image src={assetPath("/campa-cola-logo-hd.webp")} alt="Campa Cola" width={200} height={80} className="object-contain" />
           </motion.div>
 
           {/* Main headline */}
@@ -87,7 +75,7 @@ export function Investment() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="text-white/50 text-base font-light leading-relaxed max-w-lg border-l-2 border-dgo pl-6"
           >
-            Nepal's most engaged digital sports audience, delivered to Campa Cola through every single live match. This is the moment to own the conversation.
+            Nepal's most engaged digital sports audience, delivered to the Title Sponsor through every single live match. This is the moment to own the conversation.
           </motion.p>
         </div>
 

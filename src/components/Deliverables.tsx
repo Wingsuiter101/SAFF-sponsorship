@@ -7,13 +7,13 @@ const deliverables = [
   {
     id: "01",
     title: "Title Naming Rights",
-    desc: "Campa Cola's name precedes the tournament title across all live broadcast mentions, on-screen graphics, social posts, and promotional materials.",
+    desc: "The Title Sponsor's name precedes the tournament title across all live broadcast mentions, on-screen graphics, social posts, and promotional materials.",
     tags: ["Broadcast", "On-Screen Graphics", "Social Media"]
   },
   {
     id: "02",
     title: "Permanent Top-Left Logo",
-    desc: "The Campa Cola logo will be permanently positioned in the top-left corner of the broadcast frame for the entire duration of all live match telecasts — the highest-value real estate in live sports broadcasting.",
+    desc: "The Title Sponsor logo will be permanently positioned in the top-left corner of the broadcast frame for the entire duration of all live match telecasts — the highest-value real estate in live sports broadcasting.",
     tags: ["Live Broadcast", "Full Match Duration"]
   },
   {
@@ -25,7 +25,7 @@ const deliverables = [
   {
     id: "04",
     title: "Split-Screen TVC",
-    desc: "During match interruptions (VAR, injuries, halftime), Campa Cola's TVC runs split-screen alongside live footage. Exclusively reserved for the Title Sponsor.",
+    desc: "During match interruptions (VAR, injuries, halftime), the Title Sponsor's TVC runs split-screen alongside live footage. Exclusively reserved for the Title Sponsor.",
     tags: ["Split-Screen TVC", "Title Sponsor Exclusive"]
   },
   {
@@ -37,7 +37,7 @@ const deliverables = [
   {
     id: "06",
     title: "Co-Branded Social Media",
-    desc: "Co-branded social media content featuring Campa Cola's branding throughout the tournament — match previews, live score updates, goal highlights.",
+    desc: "Co-branded social media content featuring the Title Sponsor's branding throughout the tournament — match previews, live score updates, goal highlights.",
     tags: ["Instagram", "Facebook", "YouTube", "TikTok"]
   }
 ];
@@ -58,7 +58,7 @@ export function Deliverables() {
             <span className="text-gradient-dgo">Deliverables</span>
           </h3>
           <p className="text-white/60 text-lg font-light mb-8">
-            As the exclusive Title Sponsor of DGO's SAFF Women's Championship 2026 broadcast, Campa Cola receives the most comprehensive brand integration available.
+            As the exclusive Title Sponsor of DGO's SAFF Women's Championship 2026 broadcast, your brand receives the most comprehensive integration package available.
           </p>
           <div className="hidden lg:flex items-center gap-3 text-sm text-white/40 uppercase tracking-widest">
             <motion.div 

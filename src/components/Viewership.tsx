@@ -20,7 +20,7 @@ export function Viewership() {
         </div>
         <h3 className="text-4xl md:text-5xl font-bold">2026 Nepal Broadcast Forecast</h3>
         <p className="mt-6 text-white/60 max-w-3xl text-lg font-light">
-          A Nepal-only broadcast gives Campa Cola a focused ownership moment with the country's most passionate football audience. Nepal's group fixtures, knockout potential, and live sponsor inventory create repeated high-attention touchpoints across the tournament window.
+          A Nepal-only broadcast gives the Title Sponsor a focused ownership moment with the country's most passionate football audience. Nepal's group fixtures, knockout potential, and live sponsor inventory create repeated high-attention touchpoints across the tournament window.
         </p>
       </div>
 
@@ -47,7 +47,7 @@ export function Viewership() {
         <div className="bg-black rounded-3xl p-8 md:p-12 h-full">
           <h4 className="text-2xl font-bold text-white mb-4">Forecast Model · Nepal-Only Digital Broadcast</h4>
           <p className="text-white/70 text-lg font-light max-w-4xl">
-            Campa Cola receives visibility across every live match touchpoint: stream entry, in-app placements, match reminders, highlight cuts, and social distribution. The biggest sponsorship upside comes from Nepal's group-stage matches and the prospect of a Nepal vs India semi-final or final.
+            The Title Sponsor receives visibility across every live match touchpoint: stream entry, in-app placements, match reminders, highlight cuts, and social distribution. The biggest sponsorship upside comes from Nepal's group-stage matches and the prospect of a Nepal vs India semi-final or final.
           </p>
         </div>
       </div>

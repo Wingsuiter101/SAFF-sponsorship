@@ -184,7 +184,7 @@ export function Schedule() {
                   <div>
                     <h5 className="text-white font-bold mb-2">Unmatched Brand Integration</h5>
                     <p className="text-white/60 text-sm font-light leading-relaxed">
-                      From kickoff to the final whistle, the Title Sponsor commands the screen. With permanent logo placements, high-impact L-bands, and split-screen TVCs during critical match moments, Campa Cola receives <span className="text-white font-medium">maximum, uninterrupted exposure</span> during Nepal's most-watched fixtures.
+                      From kickoff to the final whistle, the Title Sponsor commands the screen. With permanent logo placements, high-impact L-bands, and split-screen TVCs during critical match moments, your brand receives <span className="text-white font-medium">maximum, uninterrupted exposure</span> during Nepal's most-watched fixtures.
                     </p>
                   </div>
                 </div>

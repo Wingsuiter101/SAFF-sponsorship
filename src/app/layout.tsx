@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SAFF Women's Championship 2026 | Campa Cola Sponsorship",
-  description: "Title Sponsorship Proposal for SAFF Women's Championship 2026 presented to Campa Cola by DGO.",
+  title: "SAFF Women's Championship 2026 | Title Sponsorship Proposal",
+  description: "Title Sponsorship Proposal for SAFF Women's Championship 2026 presented by DGO.",
 };
 
 export default function RootLayout({
