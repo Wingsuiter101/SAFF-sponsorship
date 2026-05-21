@@ -1,6 +1,6 @@
 # SAFF Women's Championship 2026 — Title Sponsorship Proposal
 
-Interactive pitch deck for DGO's generic title sponsorship proposal (brand-agnostic).
+Brief sponsorship tiers overview (brand-agnostic). Full Title Sponsor deck at `/full/`.
 
 ## Development
 
